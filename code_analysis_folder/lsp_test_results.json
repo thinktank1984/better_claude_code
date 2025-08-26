@@ -1,0 +1,104 @@
+{
+  "go_to_definition": {
+    "status": "error",
+    "message": "name 'DatabaseRefactoringAgent' is not defined"
+  },
+  "find_references": {
+    "DatabaseRefactoringAgent": [
+      "database_refactoring_agent.py:75",
+      "database_refactoring_agent.py:4190"
+    ],
+    "FormMigrationTool": [
+      "form_agent_main.py:68",
+      "form_agent_main.py:427"
+    ],
+    "file_to_json_kv": [
+      "file_json_converter.py:16",
+      "file_json_converter.py:88"
+    ]
+  },
+  "hover_documentation": {
+    "function_signature": "example_function(param1: str, param2: Optional[int] = None) -> Dict[str, Any]",
+    "docstring": "Example function for testing LSP hover documentation."
+  },
+  "code_completion": {
+    "error": "name 'DatabaseRefactoringAgent' is not defined"
+  },
+  "rename_symbol": {
+    "original": "test_data",
+    "renamed": "processed_data",
+    "scope": "workspace"
+  },
+  "code_actions": [
+    {
+      "title": "Organize Imports",
+      "kind": "source.organizeImports"
+    },
+    {
+      "title": "Format Document",
+      "kind": "source.format"
+    },
+    {
+      "title": "Add Missing Import",
+      "kind": "quickfix"
+    },
+    {
+      "title": "Extract Method",
+      "kind": "refactor.extract"
+    }
+  ],
+  "workspace_symbols": [
+    {
+      "name": "DatabaseRefactoringAgent",
+      "kind": "Class",
+      "location": "database_refactoring_agent.py:75"
+    },
+    {
+      "name": "FormMigrationTool",
+      "kind": "Class",
+      "location": "form_agent_main.py:68"
+    },
+    {
+      "name": "file_to_json_kv",
+      "kind": "Function",
+      "location": "file_json_converter.py:16"
+    },
+    {
+      "name": "main",
+      "kind": "Function",
+      "location": "form_agent_main.py:324"
+    }
+  ],
+  "diagnostics": [
+    {
+      "range": {
+        "start": {
+          "line": 10,
+          "character": 0
+        },
+        "end": {
+          "line": 10,
+          "character": 20
+        }
+      },
+      "severity": "Error",
+      "message": "Undefined variable 'undefined_var'",
+      "source": "pylsp"
+    },
+    {
+      "range": {
+        "start": {
+          "line": 15,
+          "character": 0
+        },
+        "end": {
+          "line": 15,
+          "character": 100
+        }
+      },
+      "severity": "Warning",
+      "message": "Line too long (120 > 100 characters)",
+      "source": "flake8"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Current File",
+      "type": "python",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python"
+    },
+    {
+      "name": "Database Refactoring Agent",
+      "type": "python", 
+      "request": "launch",
+      "program": "${workspaceFolder}/database_refactoring_agent.py",
+      "console": "integratedTerminal",
+      "args": ["--connection", "db_3", "--output", "./output"],
+      "python": "${workspaceFolder}/.venv/bin/python"
+    },
+    {
+      "name": "Form Migration Tool",
+      "type": "python",
+      "request": "launch", 
+      "program": "${workspaceFolder}/form_agent_main.py",
+      "console": "integratedTerminal",
+      "args": ["--demo"],
+      "python": "${workspaceFolder}/.venv/bin/python"
+    },
+    {
+      "name": "LSP Feature Tests",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/test_lsp_features.py", 
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python"
+    },
+    {
+      "name": "Python LSP Server (Debug)",
+      "type": "python",
+      "request": "launch",
+      "module": "pylsp",
+      "console": "integratedTerminal",
+      "args": ["-v", "--tcp", "--host", "127.0.0.1", "--port", "2087"],
+      "python": "${workspaceFolder}/.venv/bin/python"
+    }
+  ]
+}

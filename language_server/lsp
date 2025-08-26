@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""
+LSP Command Line Interface
+Master CLI for all Language Server Protocol functionality
+"""
+
+import argparse
+import sys
+import subprocess
+from pathlib import Path
+
+def run_command(script: str, args: list, project_path: str = None) -> int:
+    """Run a command from one of the LSP scripts"""
+    script_path = Path(__file__).parent / script
+    cmd = [sys.executable, str(script_path)]
+    
+    # Add project path if specified
+    if project_path:
+        cmd.extend(['--project-path', project_path])
+    
+    cmd.extend(args)
+    
+    try:
+        result = subprocess.run(cmd, check=False)
+        return result.returncode
+    except KeyboardInterrupt:
+        print("\n🛑 Interrupted by user")
+        return 1
+    except Exception as e:
+        print(f"❌ Error running {script}: {e}")
+        return 1
+
+def main():
+    """Master CLI entry point"""
+    parser = argparse.ArgumentParser(
+        description="Language Server Protocol Master CLI",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Available Commands:
+
+Core Management:
+  install              Install LSP server and dependencies
+  start               Start LSP server (stdio or TCP mode)
+  stop                Stop running LSP server
+  status              Show server status and health
+  restart             Restart LSP server
+
+Development Tools:
+  analyze             Analyze project structure for LSP
+  test                Test LSP server functionality
+  features            Test specific LSP features
+  query               Search files, functions, and symbols
+  config              Manage LSP configuration
+
+Advanced:
+  daemon              Manage LSP server as daemon
+  client              Send raw LSP requests
+  api                 Start REST API with Swagger docs
+  logs                View LSP server logs
+
+Examples:
+  lsp install                    # Install everything
+  lsp start --tcp               # Start TCP server  
+  lsp daemon start              # Start as background daemon
+  lsp test                      # Test all features
+  lsp analyze --output report.json  # Analyze and save report
+  lsp query --functions "analyze"   # Find functions with "analyze"
+  lsp query --classes "Agent"       # Find classes with "Agent"
+  lsp api                       # Start REST API (defaults: 0.0.0.0:8000)
+  lsp api --port 8001           # Start REST API on custom port
+  lsp config --editor vscode        # Generate VS Code config
+  
+  # Specify project to analyze (defaults to ./code_analysis_folder/)
+  lsp --project-path /path/to/project query --functions "test"
+  lsp --project-path ./my_project api
+        """
+    )
+    
+    # Add global project path option
+    parser.add_argument('--project-path', '-p', 
+                       help='Path to project to analyze (default: ./code_analysis_folder/)')
+    
+    # Add main command
+    parser.add_argument('command', nargs='?', 
+                       choices=[
+                           'install', 'start', 'stop', 'status', 'restart',
+                           'analyze', 'test', 'features', 'config', 
+                           'daemon', 'client', 'logs', 'query', 'api', 'help'
+                       ],
+                       help='LSP command to run')
+    
+    # Parse known args to pass through to sub-commands
+    args, remaining = parser.parse_known_args()
+    
+    if not args.command or args.command == 'help':
+        parser.print_help()
+        return 0
+    
+    # Route commands to appropriate scripts
+    if args.command in ['install', 'start', 'stop', 'status', 'analyze', 'test', 'client', 'config']:
+        return run_command('lsp_cli.py', [args.command] + remaining, args.project_path)
+    
+    elif args.command == 'daemon':
+        return run_command('lsp_daemon.py', remaining, args.project_path)
+    
+    elif args.command == 'features':
+        return run_command('test_lsp_features.py', remaining, args.project_path)
+    
+    elif args.command == 'query':
+        return run_command('query_lsp.py', remaining, args.project_path)
+    
+    elif args.command == 'api':
+        # Add default host and port if not specified
+        api_args = remaining[:]
+        if '--host' not in api_args:
+            api_args.extend(['--host', '0.0.0.0'])
+        if '--port' not in api_args:
+            api_args.extend(['--port', '8000'])
+        return run_command('lsp_api.py', api_args, args.project_path)
+    
+    elif args.command == 'restart':
+        # Restart = stop + start
+        print("🔄 Restarting LSP server...")
+        stop_result = run_command('lsp_cli.py', ['stop'], args.project_path)
+        if stop_result == 0:
+            return run_command('lsp_cli.py', ['start'] + remaining, args.project_path)
+        return stop_result
+    
+    elif args.command == 'logs':
+        print("📋 LSP Server Logs:")
+        print("  Check your editor's LSP logs for detailed information")
+        print("  Or start server with: lsp start --tcp -v")
+        return 0
+    
+    else:
+        print(f"❌ Unknown command: {args.command}")
+        parser.print_help()
+        return 1
+
+if __name__ == "__main__":
+    sys.exit(main())

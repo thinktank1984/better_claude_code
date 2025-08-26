@@ -1,0 +1,77 @@
+{
+  "project_root": "/Users/ed.sharood2/code/code_objects/testing_folder",
+  "python_files": [
+    {
+      "file": "test_form_extraction.py",
+      "lines": 78,
+      "functions": 0,
+      "classes": 1,
+      "imports": 3
+    },
+    {
+      "file": "form_agent_main.py",
+      "lines": 479,
+      "functions": 25,
+      "classes": 2,
+      "imports": 14
+    },
+    {
+      "file": "lsp_daemon.py",
+      "lines": 197,
+      "functions": 9,
+      "classes": 1,
+      "imports": 9
+    },
+    {
+      "file": "lsp_config.py",
+      "lines": 142,
+      "functions": 5,
+      "classes": 1,
+      "imports": 5
+    },
+    {
+      "file": "test_lsp_features.py",
+      "lines": 289,
+      "functions": 12,
+      "classes": 4,
+      "imports": 7
+    },
+    {
+      "file": "file_json_converter.py",
+      "lines": 274,
+      "functions": 6,
+      "classes": 0,
+      "imports": 9
+    },
+    {
+      "file": "database_refactoring_agent.py",
+      "lines": 4348,
+      "functions": 74,
+      "classes": 1,
+      "imports": 44
+    },
+    {
+      "file": "lsp_cli.py",
+      "lines": 505,
+      "functions": 16,
+      "classes": 4,
+      "imports": 12
+    }
+  ],
+  "total_lines": 6312,
+  "functions": 147,
+  "classes": 14,
+  "imports": 103,
+  "lsp_features": [
+    "Go to Definition",
+    "Find References",
+    "Hover Documentation",
+    "Code Completion",
+    "Rename Symbol",
+    "Code Actions",
+    "Symbol Search",
+    "Error Diagnostics",
+    "Code Formatting",
+    "Import Organization"
+  ]
+}

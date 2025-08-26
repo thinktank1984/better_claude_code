@@ -1,0 +1,30 @@
+{
+  "docstring": {
+    "template": "\"\"\"additional docstring for testing claude code \"\"\"",
+    "languages": ["python", "javascript", "typescript", "java", "go", "rust"],
+    "indentation": "auto",
+    "preserve_existing": true
+  },
+  "server": {
+    "port": 8080,
+    "host": "localhost",
+    "debug": true,
+    "cors_enabled": true
+  },
+  "interception": {
+    "read_enabled": true,
+    "edit_enabled": true,
+    "log_calls": true,
+    "log_modifications": true
+  },
+  "mcp": {
+    "claude_code_tools_url": "builtin",
+    "timeout": 30000,
+    "retry_attempts": 3
+  },
+  "storage": {
+    "cleanup_interval": 3600000,
+    "max_entries": 1000,
+    "max_age": 7200000
+  }
+}
